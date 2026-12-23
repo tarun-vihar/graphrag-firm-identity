@@ -1,0 +1,1 @@
+"""GraphRAG firm identity application."""

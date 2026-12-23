@@ -28,7 +28,18 @@ These are pragmatic defaults, not hard dependencies. Each external service must 
 
 ## Status
 
-Scaffold and implementation requirements only. See `IMPLEMENTATION_PROMPT.md` for the phased delivery plan and acceptance criteria.
+Runnable vertical slice implemented: deterministic synthetic ingestion, structure-aware chunking, provenance-aware in-memory graph operations, explainable candidate resolution, temporal traversal, hybrid retrieval, caching, and FastAPI endpoints. Neptune, PostgreSQL/pgvector, S3, and hosted model adapters remain replaceable integration work. See `IMPLEMENTATION_PROMPT.md` for the full delivery plan.
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+.venv/bin/python -m app.seed
+.venv/bin/uvicorn app.main:app --reload
+```
+
+Run `.venv/bin/pytest -q` for the deterministic test suite. `docker compose up -d` starts the optional PostgreSQL/pgvector and MinIO local services.
 
 ## License
 
